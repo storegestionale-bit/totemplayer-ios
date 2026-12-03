@@ -125,7 +125,7 @@ struct SetupView: View {
 
     var body: some View {
         Page {
-            title(edit?.name ?? (m.hasDevs ? "Aggiungi un lettore" : "Lettore"), 30)
+            title(edit?.name ?? (m.hasDevs ? "Aggiungi un lettore" : "TotemPlayer"), 30)
             note("Inserisci il PIN del lettore (quello scelto quando hai preparato la scheda SD).", 16)
             SecureField("PIN", text: $pin)
                 .keyboardType(.numberPad)
@@ -209,7 +209,7 @@ struct OfflineView: View {
                  + "• Vicino al Raspberry: se non trova un Wi-Fi conosciuto crea la rete \"\(Rete.hotspotSSID)\" (password: lettore\(pin)). "
                  + "Puoi anche collegarti a mano da Impostazioni › Wi-Fi.\n\n"
                  + "• Stessa rete: collega il telefono allo stesso Wi-Fi del lettore. Se l'iPhone lo chiede, consenti l'accesso alla rete locale "
-                 + "(Impostazioni › Privacy › Rete locale › Lettore).\n\n"
+                 + "(Impostazioni › Privacy › Rete locale › TotemPlayer).\n\n"
                  + "• Da lontano: tieni accesa l'app Tailscale.", 16)
             BigButton(title: "Riprova") { m.retry() }
             if m.hasDevs { BigButton(title: "I miei lettori", primary: false) { m.showDevices() } }

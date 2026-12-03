@@ -1,7 +1,7 @@
 # Progetto Xcode descritto in testo: XcodeGen crea "Lettore.xcodeproj" (su GitHub Actions o su un Mac).
 name: Lettore
 options:
-  bundleIdPrefix: it.lettore
+  bundleIdPrefix: it.totemplayer
   deploymentTarget:
     iOS: "16.0"
 settings:
@@ -22,7 +22,7 @@ targets:
     settings:
       base:
         PRODUCT_NAME: Lettore
-        PRODUCT_BUNDLE_IDENTIFIER: it.lettore.app
+        PRODUCT_BUNDLE_IDENTIFIER: it.totemplayer.app
         INFOPLIST_FILE: Lettore/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_ENTITLEMENTS: Lettore/Lettore.entitlements

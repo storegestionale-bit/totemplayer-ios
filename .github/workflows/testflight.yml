@@ -16,7 +16,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     env:
-      BUNDLE_ID: ${{ vars.BUNDLE_ID || 'it.lettore.app' }}
+      BUNDLE_ID: ${{ vars.BUNDLE_ID || 'it.totemplayer.app' }}
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

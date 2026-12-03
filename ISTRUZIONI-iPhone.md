@@ -1,6 +1,6 @@
-# Lettore per iPhone: come metterla su TestFlight
+# TotemPlayer per iPhone: come metterla su TestFlight
 
-L'app per iPhone fa le stesse cose di quella Android:
+L'app per iPhone **TotemPlayer** fa le stesse cose dell'app Android Lettore:
 
 - trova da sola il Raspberry: indirizzo di casa, poi Tailscale (da fuori casa), poi la rete "Lettore" (10.42.0.1), poi cerca in tutta la rete Wi-Fi;
 - se non lo trova, collega l'iPhone alla rete Wi-Fi **Lettore** (password `lettore` + PIN, ad esempio `lettore1234`): l'iPhone chiede conferma con "Accedi";
@@ -23,15 +23,15 @@ Il Mac non serve: l'app viene compilata da GitHub sui suoi computer Mac (GitHub 
 
 1. Apri <https://developer.apple.com/account/resources/identifiers/list> → tasto **+**.
 2. Scegli **App IDs** → **App** → Continua.
-3. Descrizione: `Lettore`. Bundle ID: **Explicit** → `it.lettore.app`.
-   - Se Apple dice che è già usato, scegline un altro tuo, ad esempio `it.tuonome.lettore`, e segnalo (serve al punto 5).
+3. Descrizione: `TotemPlayer`. Bundle ID: **Explicit** → `it.totemplayer.app`.
+   - Se Apple dice che è già usato, scegline un altro tuo, ad esempio `it.tuonome.totemplayer`, e segnalo (serve al punto 5).
 4. Nell'elenco **Capabilities** metti la spunta su **Hotspot** (serve per collegarsi da sola alla rete Wi-Fi "Lettore").
 5. Continua → Registra.
 
 ## 3. L'app su App Store Connect
 
 1. Apri <https://appstoreconnect.apple.com> → **App** → tasto **+** → **Nuova app**.
-2. Piattaforma **iOS**, nome `Lettore` (se è già preso da altri, ad esempio `Lettore Video Raspberry`), lingua **Italiano**, Bundle ID quello del punto 2, SKU `lettore-ios`, accesso completo.
+2. Piattaforma **iOS**, nome `TotemPlayer` (se è già preso da altri, ad esempio `TotemPlayer Video`), lingua **Italiano**, Bundle ID quello del punto 2, SKU `totemplayer-ios`, accesso completo.
 3. Crea. Non serve compilare altro per TestFlight interno.
 
 ## 4. Chiave API (permette a GitHub di firmare e caricare l'app)
@@ -56,7 +56,7 @@ Apri il repository su GitHub → **Settings** → **Secrets and variables** → 
 | `ASC_ISSUER_ID` | l'ID emittente del punto 4 |
 | `ASC_KEY_P8` | tutto il contenuto del file `.p8` (aprilo con Blocco note e copia tutto, comprese le righe `-----BEGIN PRIVATE KEY-----` e `-----END PRIVATE KEY-----`) |
 
-Se al punto 2 hai usato un Bundle ID diverso da `it.lettore.app`: nella stessa pagina apri la scheda **Variables** → **New repository variable**, nome `BUNDLE_ID`, valore il tuo Bundle ID.
+Se al punto 2 hai usato un Bundle ID diverso da `it.totemplayer.app`: nella stessa pagina apri la scheda **Variables** → **New repository variable**, nome `BUNDLE_ID`, valore il tuo Bundle ID.
 
 In alternativa puoi farlo dal terminale di Windows (PowerShell), dentro la cartella `app-ios`; ogni comando chiede di incollare il valore:
 
@@ -81,8 +81,8 @@ C'è anche il controllo **Compila**: parte da solo a ogni modifica e verifica so
 1. App Store Connect → la tua app → **TestFlight** → **Test interni** → tasto **+** per creare un gruppo (es. `Io`) → aggiungi te stesso (e chi vuoi del tuo team).
    La prima volta Apple può chiedere informazioni sulla crittografia: l'app è già impostata come "nessuna crittografia speciale", quindi di solito non chiede nulla.
 2. Sull'iPhone installa l'app **TestFlight** dall'App Store, poi apri l'invito arrivato per email e tocca **Installa**.
-3. Al primo avvio dell'app Lettore:
-   - quando chiede **"Lettore vuole trovare dispositivi sulla rete locale"** tocca **Consenti** (senza questo non trova il Raspberry in casa);
+3. Al primo avvio di TotemPlayer:
+   - quando chiede **"TotemPlayer vuole trovare dispositivi sulla rete locale"** tocca **Consenti** (senza questo non trova il Raspberry in casa);
    - quando deve usare la rete del Raspberry chiede **"Vuoi accedere alla rete Wi-Fi Lettore?"**: tocca **Accedi**.
 
 Per far provare l'app a persone fuori dal tuo team (test esterni) Apple fa prima un breve controllo della build (circa un giorno).
@@ -102,7 +102,7 @@ Per far provare l'app a persone fuori dal tuo team (test esterni) Apple fa prima
 - **"Manca un secret"**: controlla i quattro nomi del punto 5, scritti esattamente così.
 - **Errore su Bundle ID o profilo di firma**: controlla che il Bundle ID del punto 2 sia uguale a quello dell'app del punto 3 (e alla variabile `BUNDLE_ID`, se l'hai usata) e che la chiave sia **Admin**.
 - **Errore sul numero massimo di certificati**: su <https://developer.apple.com/account/resources/certificates/list> revoca i certificati vecchi creati da GitHub e rilancia.
-- **Non trova il Raspberry in casa**: Impostazioni dell'iPhone → **Privacy e sicurezza** → **Rete locale** → attiva **Lettore**.
+- **Non trova il Raspberry in casa**: Impostazioni dell'iPhone → **Privacy e sicurezza** → **Rete locale** → attiva **TotemPlayer**.
 
 ## Dove sono i file
 
