@@ -1,0 +1,31 @@
+# Controlla che l'app si compili (senza firma, non serve nessun account Apple).
+name: Compila
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  compila:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versione di Xcode
+        run: xcodebuild -version
+
+      - name: Crea il progetto Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Compila (simulatore, senza firma)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Lettore.xcodeproj -scheme Lettore -configuration Release \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO | tee "$RUNNER_TEMP/build.log" | grep -E "error:|warning:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"

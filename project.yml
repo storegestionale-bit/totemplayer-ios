@@ -1,0 +1,32 @@
+# Progetto Xcode descritto in testo: XcodeGen crea "Lettore.xcodeproj" (su GitHub Actions o su un Mac).
+name: Lettore
+options:
+  bundleIdPrefix: it.lettore
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+targets:
+  Lettore:
+    type: application
+    platform: iOS
+    scheme: {}
+    sources:
+      - path: Lettore
+        excludes:
+          - Info.plist
+          - Lettore.entitlements
+    settings:
+      base:
+        PRODUCT_NAME: Lettore
+        PRODUCT_BUNDLE_IDENTIFIER: it.lettore.app
+        INFOPLIST_FILE: Lettore/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: Lettore/Lettore.entitlements
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_BITCODE: NO
