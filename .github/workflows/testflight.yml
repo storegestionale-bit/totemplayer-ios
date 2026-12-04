@@ -57,7 +57,8 @@ jobs:
           security create-keychain -p "$KCPASS" "$KC"
           security set-keychain-settings -lut 21600 "$KC"
           security unlock-keychain -p "$KCPASS" "$KC"
-          security import "$RUNNER_TEMP/firma.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KC"
+          PW=$(printf '%s' "$P12_PASSWORD" | tr -d '\r\n')
+          security import "$RUNNER_TEMP/firma.p12" -P "$PW" -A -t cert -f pkcs12 -k "$KC"
           security set-key-partition-list -S apple-tool:,apple: -s -k "$KCPASS" "$KC" > /dev/null
           security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
           rm -f "$RUNNER_TEMP/firma.p12"
