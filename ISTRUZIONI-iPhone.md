@@ -45,6 +45,12 @@ Il Mac non serve: l'app viene compilata da GitHub sui suoi computer Mac (GitHub 
    - **ID chiave** (Key ID, 10 caratteri, è anche nel nome del file);
    - **ID emittente** (Issuer ID, in alto nella pagina, tipo `69a6de7f-...`).
 
+> **Configurazione attuale (dicembre 2026):** la firma è **manuale**, come per le altre app del team.
+> Su GitHub ci sono 7 secret: `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (chiave API "Ghithub Testflight", ruolo Gestore dell'app),
+> `IOS_DISTRIBUTION_P12`, `IOS_DISTRIBUTION_P12_PASSWORD` (certificato Apple Distribution, cartella `Documents\AttualoFirma`)
+> e `IOS_APPSTORE_PROFILE` (profilo "TotemPlayer App Store", scade il 23/11/2027 insieme al certificato).
+> Il certificato si ricarica con `carica-certificato.ps1`.
+
 ## 5. I secret su GitHub (li inserisci tu, nessuno li vede)
 
 Apri il repository su GitHub → **Settings** → **Secrets and variables** → **Actions** → **New repository secret** e crea questi quattro:
